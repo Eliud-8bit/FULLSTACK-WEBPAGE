@@ -1,5 +1,3 @@
--- Ejecutar UNA sola variante en una base nueva. No borra bases existentes.
--- MySQL 8.4 o MariaDB 10.11. Datos completamente ficticios.
 SET NAMES utf8mb4;
 CREATE DATABASE fullstack_tutorias
   CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
