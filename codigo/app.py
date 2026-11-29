@@ -15,6 +15,7 @@ from models import Persona, Recurso, Reserva, db
 PROYECTOS = {
     "tutorias": {"titulo": "Citas de tutoría", "recurso": "Tutor o tutora", "categoria": "Materia"},
 }
+
 ZONA = ZoneInfo("America/Puerto_Rico")
 HORAS = range(8, 17)  # Nueve bloques: 08:00–09:00 hasta 16:00–17:00.
 
