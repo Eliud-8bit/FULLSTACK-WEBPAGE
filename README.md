@@ -1,6 +1,6 @@
 # COMP 2053 · Proyecto final de Fullstack Development
 
-En equipos de dos o tres, desarrollarán una aplicación para reservar salas, prestar computadoras por hora o concertar tutorías. **Empiecen por las secciones 1 a 6 de la guía.** Allí elegirán un proyecto y acordarán cómo repartirse el trabajo.
+En equipos de tres desarrollaremos una aplicación para reservar sofrecer un servicio de tutorías. 
 
 | Orden | Qué hacer | Qué abrir |
 |---|---|---|
