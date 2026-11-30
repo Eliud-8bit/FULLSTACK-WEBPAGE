@@ -13,8 +13,6 @@ from werkzeug.exceptions import HTTPException
 from models import Persona, Recurso, Reserva, db
 
 PROYECTOS = {
-    "salas": {"titulo": "Reservas de salas", "recurso": "Sala", "categoria": "Tipo de sala"},
-    "equipos": {"titulo": "Préstamo de computadoras", "recurso": "Computadora", "categoria": "Tipo de equipo"},
     "tutorias": {"titulo": "Citas de tutoría", "recurso": "Tutor o tutora", "categoria": "Materia"},
 }
 ZONA = ZoneInfo("America/Puerto_Rico")
