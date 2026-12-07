@@ -37,6 +37,6 @@ INSERT INTO personas (nombre, email) VALUES
   ('Estudiante Dos', 'dos@example.org');
 
 INSERT INTO recursos (nombre, categoria) VALUES
-  ('Alex Rivera', 'Programación Python'),
-  ('Sam Torres', 'Bases de datos'),
+  ('Alex Rivera', 'Tecnologia'),
+  ('Sam Torres', 'Ciencias'),
   ('Dani Cruz', 'Matemáticas');
