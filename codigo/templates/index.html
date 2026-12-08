@@ -11,7 +11,8 @@
     <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
         <div class="container">
             <a class="navbar-brand fw-bold" href="#">Tutorias</a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuNav">
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuNav"
+                    aria-controls="menuNav" aria-expanded="false" aria-label="Abrir menú">
                 <span class="navbar-toggler-icon"></span>
             </button>
             <div class="collapse navbar-collapse" id="menuNav">
@@ -27,95 +28,109 @@
     <header class="py-5 bg-white border-bottom text-center">
         <div class="container">
             <h1 class="display-5 fw-bold">Tutorias</h1>
-            <p class="lead text-muted mb-0">Elige tu materia, modalidad y agenda de sesion de tu tutor.</p>
+            <p class="lead text-muted mb-0">Elige tu materia, modalidad y agenda tu sesion con un tutor.</p>
         </div>
     </header>
 
-    <main id="catalogo" class="container my-5">
-        <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
-            <h2 class="h4 mb-0">Clases Disponibles</h2>
-            <div class="btn-group" role="group" aria-label="Materias">
-                <button type="button" class="btn btn-outline-primary active filter-btn" data-area="todas">Todas</button>
-                <button type="button" class="btn btn-outline-primary filter-btn" data-area="Ciencias">Ciencias</button>
-                <button type="button" class="btn btn-outline-primary filter-btn" data-area="Tecnologia">Tecnologia</button>
-                <button type="button" class="btn btn-outline-primary filter-btn" data-area="Matematica">Matematica</button>
+    <main>
+        <section id="catalogo" class="container my-5">
+            <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
+                <h2 class="h4 mb-0">Clases Disponibles</h2>
+                <div class="d-flex flex-wrap gap-2" role="group" aria-label="Materias">
+                    <button type="button" class="btn btn-outline-primary active filter-btn" data-area="todas">Todas</button>
+                    <button type="button" class="btn btn-outline-primary filter-btn" data-area="Ciencias">Ciencias</button>
+                    <button type="button" class="btn btn-outline-primary filter-btn" data-area="Tecnologia">Tecnologia</button>
+                    <button type="button" class="btn btn-outline-primary filter-btn" data-area="Matematica">Matematica</button>
+                </div>
             </div>
-        </div>
-        <div id="catalogo-tutorias" class="row g-4"></div>
+            <div id="catalogo-tutorias" class="row g-4"></div>
+        </section>
+
+        <section id="reservar" class="container mb-5">
+            <div class="row g-4 align-items-start">
+
+                <!-- COLUMNA IZQUIERDA -->
+                <div class="col-12 col-lg-7">
+                    <div class="card shadow-sm">
+                        <div class="card-body p-4">
+                            <h2 class="h4 mb-3">Agenda</h2>
+                            <div id="alerta-reserva" class="alert d-none" role="alert" tabindex="-1"></div>
+                            <form id="form-reserva" class="row g-3">
+                                <div class="col-md-6">
+                                    <label for="estudiante" class="form-label">Nombre del estudiante</label>
+                                    <input type="text" id="estudiante" class="form-control" placeholder="Ej. Ana Torres" minlength="2" maxlength="80" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="nivel" class="form-label">Nivel academico</label>
+                                    <select id="nivel" class="form-select" required>
+                                        <option value="Elemental">Elemental</option>
+                                        <option value="Secundaria">Secundaria</option>
+                                        <option value="Universidad">Universidad</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="email" class="form-label">Correo</label>
+                                    <input type="email" id="email" class="form-control" maxlength="120" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="hora" class="form-label">Hora</label>
+                                    <select id="hora" class="form-select" aria-describedby="ayuda-hora" required></select>
+                                    <small id="ayuda-hora" class="text-muted">Selecciona una tutoría y una fecha.</small>
+                                </div>
+                                <div class="col-12">
+                                    <label for="materia-select" class="form-label">Tutoria seleccionada</label>
+                                    <select id="materia-select" class="form-select" required></select>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="modalidad" class="form-label">Modalidad</label>
+                                    <select id="modalidad" class="form-select" required>
+                                        <option value="Online">Online</option>
+                                        <option value="Presencial">Presencial</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="fecha" class="form-label">Fecha de la clase</label>
+                                    <input type="date" id="fecha" class="form-control" required>
+                                </div>
+                                <div class="col-12">
+                                    <label for="motivo" class="form-label">Descripción de la tutoría</label>
+                                    <textarea id="motivo" class="form-control" minlength="5" maxlength="150" aria-describedby="ayuda-motivo" placeholder="Describe qué necesitas repasar..." required></textarea>
+                                    <small id="ayuda-motivo" class="text-muted">Entre 5 y 150 caracteres.</small>
+                                </div>
+                                <div class="col-12">
+                                    <button type="submit" class="btn btn-primary w-100" disabled>Confirmar Tutoria</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- COLUMNA DERECHA -->
+                <div id="mis-reservas" class="col-12 col-lg-5">
+                    <div class="card shadow-sm mb-4">
+                        <div class="card-body p-4">
+                            <h2 id="titulo-lista" class="h4 mb-3" tabindex="-1">Tutorias Agregadas</h2>
+                            <label for="filtro-recurso" class="form-label">Filtrar por tutor</label>
+                            <select id="filtro-recurso" class="form-select mb-2">
+                                <option value="">Todos</option>
+                            </select>
+                            <p class="small text-muted">Se muestran las tutorías de la fecha elegida en el formulario.</p>
+                            <ul id="lista-reservas" class="list-group list-group-flush"></ul>
+                        </div>
+                    </div>
+
+                    <div class="card shadow-sm">
+                        <div class="card-body p-4">
+                            <h2 class="h4 mb-3">Resumen del día</h2>
+                            <p id="resumen-total" role="status"></p>
+                            <ul id="resumen-lista" class="list-group list-group-flush"></ul>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
     </main>
-
-    <section id="reservar" class="container mb-5">
-        <div class="row g-4 align-items-start">
-
-            <!-- COLUMNA IZQUIERDA -->
-            <div class="col-7">
-                <div class="card shadow-sm">
-                    <div class="card-body p-4">
-                        <h2 class="h4 mb-3">Agenda</h2>
-                        <div id="alerta-reserva" class="alert d-none" role="alert"></div>
-                        <form id="form-reserva" class="row g-3">
-                            <div class="col-md-6">
-                                <label for="estudiante" class="form-label">Nombre del estudiante</label>
-                                <input type="text" id="estudiante" class="form-control" placeholder="Ej. Ana Torres" required>
-                            </div>
-                            <div class="col-md-6">
-                                <label for="nivel" class="form-label">Nivel academico</label>
-                                <select id="nivel" class="form-select" required>
-                                    <option value="Elemental">Elemental</option>
-                                    <option value="Secundaria">Secundaria</option>
-                                    <option value="Universidad">Universidad</option>
-                                </select>
-                            </div>
-                            <div class="col-md-6">
-                                <label for="email" class="form-label">Correo</label>
-                                <input type="email" id="email" class="form-control" required>
-                            </div>
-                            <div class="col-md-6">
-                                <label for="hora" class="form-label">Hora</label>
-                                <select id="hora" class="form-select" required></select>
-                                <small id="ayuda-hora" class="text-muted">Selecciona una tutoría y una fecha.</small>
-                            </div>
-                            <div class="col-12">
-                                <label for="materia-select" class="form-label">Tutoria seleccionada</label>
-                                <select id="materia-select" class="form-select" required></select>
-                            </div>
-                            <div class="col-md-6">
-                                <label for="modalidad" class="form-label">Modalidad</label>
-                                <select id="modalidad" class="form-select" required>
-                                    <option value="Online">Online</option>
-                                    <option value="Presencial">Presencial</option>
-                                </select>
-                            </div>
-                            <div class="col-md-6">
-                                <label for="fecha" class="form-label">Fecha de la clase</label>
-                                <input type="date" id="fecha" class="form-control" required>
-                            </div>
-                            <div class="col-12">
-                                <label for="motivo" class="form-label">Descripción de la tutoría</label>
-                                <textarea id="motivo" class="form-control" minlength="5" maxlength="200" placeholder="Describe qué necesitas repasar..." required></textarea>
-                            </div>
-                            <div class="col-12">
-                                <button type="submit" class="btn btn-primary w-100">Confirmar Tutoria</button>
-                            </div>
-                        </form>
-                    </div>
-                </div>
-            </div>
-
-            <!-- COLUMNA DERECHA -->
-            <div id="mis-reservas" class="col-5">
-                <div class="card shadow-sm">
-                    <div class="card-body p-4">
-                        <h2 class="h4 mb-3">Tutorias Agregadas</h2>
-                        <ul id="lista-reservas" class="list-group list-group-flush">
-                            <li class="list-group-item text-muted px-0">Aun no has agregado una tutoria.</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-
-        </div>
-    </section>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script src="{{ url_for('static', filename='app.js') }}"></script>
